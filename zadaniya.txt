@@ -1,0 +1,18 @@
+token есть 
+cart 
+bddd есть
+filter
+
+
+def get_current_user_from_token(
+    credentials: HTTPAuthorizationCredentials = Depends(security_header)
+) -> dict:
+    try:
+        user_data = security.decode_token(
+            token=credentials.credentials,
+            uid=credentials.credentials,  # пытаемся декодировать как uid
+            options={"verify_exp": False}
+        )
+        return user_data
+    except Exception:
+        raise HTTPException(status_code=401, detail="Неверный или истёк токен")
