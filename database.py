@@ -2,9 +2,11 @@ from typing import List, Optional
 from decimal import Decimal
 from sqlalchemy import BigInteger, Integer, String, ForeignKey, Numeric, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
+import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE_URL = f"sqlite:///{os.path.join(BASE_DIR, 'shop.db')}"
 
-DATABASE_URL = "sqlite:///./shop.db"
 
 engine = create_engine(DATABASE_URL, echo=True)
 session = sessionmaker(engine, expire_on_commit=False)
